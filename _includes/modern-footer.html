@@ -1,3 +1,4 @@
+{% assign gc_code = site.goatcounter_code | default: "" | strip %}
 {% include base_path %}
 <footer class="site-footer" id="contact-footer">
   <div class="container">
@@ -17,7 +18,7 @@
     <div class="site-footer__legal">
       <span>© <span id="year">2026</span> {{ site.author.name }}. Built with Jekyll, hosted on GitHub Pages.</span>
       <span>
-        {% if site.goatcounter_code != blank %}
+        {% if gc_code.size > 0 %}
           <a href="https://{{ site.goatcounter_code }}.goatcounter.com" target="_blank" rel="noopener" title="Site statistics (privacy-friendly)">
             <span id="visit-count" data-goatcounter-visits>·</span> visits
           </a> ·
@@ -41,7 +42,7 @@
 
 <script src="{{ base_path }}/assets/js/site.js?v={{ site.time | date: '%s' }}" defer></script>
 
-{% if site.goatcounter_code == blank and site.visitor_counter.namespace %}
+{% if gc_code.size == 0 and site.visitor_counter.namespace %}
 <!-- Visitor counter: Abacus (free, no account, no cookies). Counts one visit per browser session. -->
 <script>
   (function () {
@@ -64,7 +65,7 @@
 </script>
 {% endif %}
 
-{% if site.goatcounter_code != blank %}
+{% if gc_code.size > 0 %}
 <!-- GoatCounter: privacy-friendly, cookieless analytics -->
 <script>
   window.goatcounter = { no_onload: false };
