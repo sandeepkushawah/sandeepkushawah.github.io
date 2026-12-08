@@ -41,3 +41,7 @@ Keep the CV to 2 pages; check with `pdfinfo`.
 - Animations are served as MP4 (converted from GIF with ffmpeg), not GIF.
 - Do not use the 2D illustration GIFs from the seminar decks (Sandeep's request).
 - Commits are authored as Sandeep Kushawah <sandeep319393k@gmail.com>.
+- Interactive figures: `_pages/glassy-water.html` (permalink
+  /interactive/glassy-water/) loads its data from
+  `interactive/glassy-water/maps.json` (~7 MB). Its CSS/JS are scoped (`.gw`,
+  `gw-` ids) and keep a white plate in dark mode.
